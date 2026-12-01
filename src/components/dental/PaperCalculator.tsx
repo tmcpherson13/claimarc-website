@@ -58,7 +58,7 @@ const PaperCalculator = () => {
         </div>
         <div className="glass flex flex-wrap items-center justify-center gap-4 p-5">
           <PrimaryCta />
-          <Link to="/dental/calculator" className="text-sm font-bold text-[var(--dental)] underline underline-offset-4">
+          <Link to="/dental/calculator" className="text-sm font-bold text-[var(--arc-1)] underline underline-offset-4">
             Now see the cash you'd free up →
           </Link>
         </div>

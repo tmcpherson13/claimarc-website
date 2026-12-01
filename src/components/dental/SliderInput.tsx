@@ -16,7 +16,7 @@ const SliderInput = ({ id, label, min, max, step, value, onChange, display, capt
   <div>
     <label htmlFor={id} className="flex justify-between gap-3 text-sm font-semibold">
       <span>{label}</span>
-      <span className="font-extrabold tabular-nums text-[var(--dental)]">{display}</span>
+      <span className="font-extrabold tabular-nums text-[var(--arc-1)]">{display}</span>
     </label>
     <input
       id={id}

@@ -183,7 +183,7 @@ export interface DentalArticle {
   body: ArticleBlock[];
 }
 
-const inlineLink = "font-semibold text-[var(--dental)] underline-offset-4 hover:underline";
+const inlineLink = "font-semibold text-[var(--arc-1)] underline-offset-4 hover:underline";
 
 export const ARTICLES: DentalArticle[] = [
   {

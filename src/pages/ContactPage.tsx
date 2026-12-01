@@ -178,14 +178,7 @@ const ContactPage = () => {
       />
 
       <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0"
-          aria-hidden="true"
-          style={{
-            background:
-              "radial-gradient(55% 70% at 85% 0%, rgba(0,200,255,0.18), transparent 60%), radial-gradient(45% 60% at 0% 100%, rgba(110,91,255,0.14), transparent 60%)",
-          }}
-        />
+        <div className="arc-wash-hero" aria-hidden="true" />
         <div className="shell relative grid gap-12 py-20 md:py-24 lg:grid-cols-[1fr_1.1fr]">
           <Reveal>
             <Eyebrow tone="arc" className="mb-5">Talk to ClaimARC</Eyebrow>

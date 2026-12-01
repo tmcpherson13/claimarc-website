@@ -68,13 +68,13 @@ function Teaser() {
       <div className="grid gap-2.5">
         <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
           <div className="text-[0.64rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">Tied up at 30 days</div>
-          <div className="mt-1 text-[1.9rem] font-extrabold tabular-nums text-[var(--dental-warn)]" aria-live="polite">
+          <div className="mt-1 text-[1.9rem] font-extrabold tabular-nums text-[var(--cost)]" aria-live="polite">
             {money.format(daily * 30)}
           </div>
         </div>
         <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
           <div className="text-[0.64rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">Freed up with ClaimARC</div>
-          <div className="mt-1 text-[1.9rem] font-extrabold tabular-nums text-[var(--dental-good)]" aria-live="polite">
+          <div className="mt-1 text-[1.9rem] font-extrabold tabular-nums text-[var(--arc-3)]" aria-live="polite">
             {money.format(daily * (30 - ACCELERATED_DAYS))}
           </div>
         </div>
@@ -195,8 +195,8 @@ const DentalHome = () => (
         <div className="grid gap-2.5">
           {(
             [
-              ["AI layer", "#a597ff", "border-[rgba(110,91,255,0.45)] bg-[rgba(110,91,255,0.07)]", "ML data lifting, propensity-to-pay scoring and auto-posting. Every remittance processed makes it sharper."],
-              ["Specialists", "var(--dental-good)", "border-white/[0.08]", "Trained claims specialists handle what the models can't, under a 98.5% contracted accuracy SLA (ClaimARC data)."],
+              ["AI layer", "var(--arc-2)", "border-[rgba(57,147,213,0.45)] bg-[rgba(57,147,213,0.07)]", "ML data lifting, propensity-to-pay scoring and auto-posting. Every remittance processed makes it sharper."],
+              ["Specialists", "var(--arc-3)", "border-white/[0.08]", "Trained claims specialists handle what the models can't, under a 98.5% contracted accuracy SLA (ClaimARC data)."],
               ["Foundation", "var(--text-lo)", "border-white/[0.08]", "SOC 2 Type II and HIPAA compliant handling of PHI and payment data."],
             ] as [string, string, string, string][]
           ).map(([lv, c, cls, p]) => (

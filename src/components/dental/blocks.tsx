@@ -10,14 +10,14 @@ import { model, money, num } from "./model";
 export const Grad = ({ children }: { children: ReactNode }) => (
   <span
     className="bg-clip-text text-transparent"
-    style={{ backgroundImage: "linear-gradient(100deg, var(--arc-1), #6e5bff 55%, var(--dental))", WebkitBackgroundClip: "text" }}
+    style={{ backgroundImage: "linear-gradient(100deg, var(--arc-1) 0%, var(--arc-2) 55%, var(--arc-3) 100%)", WebkitBackgroundClip: "text" }}
   >
     {children}
   </span>
 );
 
 export const DEyebrow = ({ children, center = false }: { children: ReactNode; center?: boolean }) => (
-  <p className={`eyebrow text-[var(--dental)] ${center ? "justify-center" : ""}`}>{children}</p>
+  <p className={`eyebrow text-[var(--arc-1)] ${center ? "justify-center" : ""}`}>{children}</p>
 );
 
 export function DSection({ children, className = "", tone = "flat" }: { children: ReactNode; className?: string; tone?: "flat" | "elev" }) {
@@ -41,7 +41,7 @@ export function Head({ eyebrow, title, intro, center = false }: { eyebrow?: stri
 /* --------------------------------------------------------------- Buttons */
 
 const btn = "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-all duration-300";
-export const btnPrimary = `${btn} text-white bg-gradient-to-r from-[var(--arc-1)] via-[#6e5bff] to-[var(--dental)] shadow-[0_10px_30px_-12px_rgba(255,79,163,0.55)] hover:shadow-[0_16px_40px_-12px_rgba(255,79,163,0.7)]`;
+export const btnPrimary = `${btn} text-white bg-gradient-to-r from-[var(--arc-1)] via-[var(--arc-2)] to-[var(--arc-3)] shadow-[0_10px_30px_-12px_rgba(0,200,230,0.55)] hover:shadow-[0_16px_40px_-12px_rgba(0,200,230,0.7)]`;
 export const btnGhost = `${btn} border border-white/15 bg-white/[0.03] text-[var(--text-hi)] hover:border-white/30 hover:bg-white/[0.06]`;
 
 export const PrimaryCta = ({ children = "Book a working session", to = DENTAL_CONTACT }: { children?: ReactNode; to?: string }) => (
@@ -56,7 +56,7 @@ export const SecondaryCta = ({ children = "Run your numbers", to = "/dental/calc
 );
 
 export const MoreLink = ({ to, children }: { to: string; children: ReactNode }) => (
-  <Link to={to} className="text-sm font-bold text-[var(--dental)] underline-offset-4 hover:underline">
+  <Link to={to} className="text-sm font-bold text-[var(--arc-1)] underline-offset-4 hover:underline">
     {children}
   </Link>
 );
@@ -65,7 +65,7 @@ export const Trust = () => (
   <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[var(--text-lo)]">
     {["SOC 2 Type II", "HIPAA Compliant", "Patent Pending"].map((t) => (
       <span key={t} className="flex items-center gap-1.5">
-        <span className="text-[var(--dental)]">●</span>
+        <span className="text-[var(--arc-1)]">●</span>
         {t}
       </span>
     ))}
@@ -74,13 +74,7 @@ export const Trust = () => (
 
 /* ----------------------------------------------------------------- Heroes */
 
-const HeroGlow = () => (
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0"
-    style={{ background: "radial-gradient(45% 60% at 85% 10%, rgba(255,79,163,0.16), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgba(0,200,255,0.10), transparent 70%)" }}
-  />
-);
+const HeroGlow = () => <div aria-hidden="true" className="arc-wash-hero" />;
 
 export function HeroSplit({
   eyebrow,
@@ -203,7 +197,7 @@ export function Steps({ items }: { items: [string, string][] }) {
     <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
       {items.map(([h, p], i) => (
         <div key={h} className="glass p-5">
-          <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full border-[1.5px] border-[var(--dental)] text-sm font-extrabold">{i + 1}</div>
+          <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full border-[1.5px] border-[var(--arc-1)] text-sm font-extrabold">{i + 1}</div>
           <h3 className="text-sm font-extrabold uppercase tracking-[0.04em]">{h}</h3>
           <p className="mt-1.5 text-sm text-[var(--text-mid)]">{p}</p>
         </div>
@@ -271,15 +265,15 @@ export function CompareTable({ them, us, rows, firstCol = "" }: { them: string; 
           <tr className="text-left text-[0.66rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">
             <th className="px-4 py-3">{firstCol}</th>
             <th className="px-4 py-3">{them}</th>
-            <th className="bg-[rgba(255,79,163,0.06)] px-4 py-3">{us}</th>
+            <th className="bg-[rgba(0,200,230,0.06)] px-4 py-3">{us}</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.label} className="border-t border-white/[0.08]">
               <td className="px-4 py-3 font-semibold text-[var(--text-hi)]">{r.label}</td>
-              <td className={`px-4 py-3 ${r.themYes ? "font-bold text-[var(--dental-good)]" : "text-[var(--text-lo)]"}`}>{r.them}</td>
-              <td className="bg-[rgba(255,79,163,0.06)] px-4 py-3 font-bold text-[var(--dental-good)]">{r.us}</td>
+              <td className={`px-4 py-3 ${r.themYes ? "font-bold text-[var(--arc-3)]" : "text-[var(--text-lo)]"}`}>{r.them}</td>
+              <td className="bg-[rgba(0,200,230,0.06)] px-4 py-3 font-bold text-[var(--arc-3)]">{r.us}</td>
             </tr>
           ))}
         </tbody>
@@ -292,7 +286,7 @@ export function LinkCard({ to, tag, title, body, more = "Explore →", badge }: 
   return (
     <Link to={to} className="glass flex flex-col gap-2.5 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/20 motion-reduce:transform-none">
       {badge ? (
-        <span className="self-start rounded-full border border-[rgba(255,79,163,0.4)] bg-[rgba(255,79,163,0.15)] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[var(--dental)]">
+        <span className="self-start rounded-full border border-[rgba(0,200,230,0.4)] bg-[rgba(0,200,230,0.15)] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[var(--arc-1)]">
           {badge}
         </span>
       ) : (
@@ -300,7 +294,7 @@ export function LinkCard({ to, tag, title, body, more = "Explore →", badge }: 
       )}
       <h3 className="text-lg font-extrabold">{title}</h3>
       <p className="text-sm text-[var(--text-mid)]">{body}</p>
-      <span className="mt-auto pt-1 text-sm font-bold text-[var(--dental)]">{more}</span>
+      <span className="mt-auto pt-1 text-sm font-bold text-[var(--arc-1)]">{more}</span>
     </Link>
   );
 }
@@ -314,11 +308,7 @@ export const ArticleCard = ({ a }: { a: DentalArticle }) => (
 export function DentalCtaBand({ title, body }: { title: string; body: string }) {
   return (
     <section className="relative overflow-hidden border-t border-white/[0.06]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(60% 80% at 15% 0%, rgba(0,200,255,0.14), transparent 60%), radial-gradient(50% 70% at 90% 100%, rgba(255,79,163,0.16), transparent 60%)" }}
-      />
+      <div aria-hidden="true" className="arc-wash" />
       <div className="shell relative py-16 text-center md:py-20">
         <h2 className="display mx-auto max-w-3xl text-balance text-[1.7rem] leading-[1.15] md:text-[2.3rem]">{title}</h2>
         <p className="mx-auto mt-4 max-w-xl text-[var(--text-mid)]">{body}</p>
@@ -335,10 +325,10 @@ export function DentalCtaBand({ title, body }: { title: string; body: string }) 
 
 function Chip({ label, small, tone }: { label: string; small: string; tone: "paper" | "elec" | "out" | "fund" }) {
   const styles = {
-    paper: "border-[rgba(255,143,102,0.35)] [&_small]:text-[var(--dental-warn)]",
+    paper: "border-[rgba(255,143,102,0.35)] [&_small]:text-[var(--cost)]",
     elec: "border-white/[0.08] [&_small]:text-[var(--arc-1)]",
-    out: "border-[rgba(95,211,137,0.35)] [&_small]:text-[var(--dental-good)]",
-    fund: "border-[rgba(255,79,163,0.45)] bg-[rgba(255,79,163,0.07)] [&_small]:text-[var(--dental)]",
+    out: "border-[rgba(126,217,87,0.35)] [&_small]:text-[var(--arc-3)]",
+    fund: "border-[rgba(0,200,230,0.45)] bg-[rgba(0,200,230,0.07)] [&_small]:text-[var(--arc-1)]",
   }[tone];
   return (
     <div className={`flex justify-between gap-2 rounded-lg border bg-white/[0.03] px-3 py-2 text-[0.8rem] font-bold ${styles}`}>
@@ -363,8 +353,8 @@ export function FlowDiagram() {
         <Chip label="ERA 835" small="electronic" tone="elec" />
       </div>
       <div
-        className="mx-auto flex h-24 w-24 flex-col items-center justify-center rounded-full border-[1.5px] border-[var(--dental)] text-center text-[0.64rem] font-extrabold tracking-[0.06em]"
-        style={{ background: "radial-gradient(circle, rgba(255,79,163,0.25), rgba(110,91,255,0.12) 60%, transparent 72%)" }}
+        className="mx-auto flex h-24 w-24 flex-col items-center justify-center rounded-full border-[1.5px] border-[var(--arc-1)] text-center text-[0.64rem] font-extrabold tracking-[0.06em]"
+        style={{ background: "radial-gradient(circle, rgba(0,200,230,0.25), rgba(57,147,213,0.12) 60%, transparent 72%)" }}
       >
         CLAIMARC
         <b className="text-[0.95rem] tracking-tight">All of it</b>
@@ -383,8 +373,8 @@ export function Benchmark() {
   const rows: [string, string, string, string, number][] = [
     ["Paper claims, by law in Florida", "Up to 40 days to pay a clean paper claim", "40 days", "#555d78", 100],
     ["Electronic claims, by law in Florida", "Up to 20 days to pay a clean electronic claim", "20 days", "#7a6d8a", 50],
-    ["Typical insurer payment", "Industry estimate", "30+ days", "var(--dental-warn)", 75],
-    ["With ClaimARC Accelerator", "Funding target", "1 day", "var(--dental)", 3],
+    ["Typical insurer payment", "Industry estimate", "30+ days", "var(--cost)", 75],
+    ["With ClaimARC Accelerator", "Funding target", "1 day", "var(--arc-1)", 3],
   ];
   return (
     <div className="glass grid gap-4 p-6">
@@ -422,7 +412,7 @@ export function PaperGap() {
           <div className="grid gap-2">
             {(
               [
-                ["Dental", d, "var(--dental)"],
+                ["Dental", d, "var(--arc-1)"],
                 ["Medical", m, "var(--arc-1)"],
               ] as [string, number, string][]
             ).map(([k, v, c]) => (
@@ -448,7 +438,7 @@ export function CompleteSolution() {
       <div className="grid gap-4 md:grid-cols-2">
         {(
           [
-            ["Paper", "var(--dental-warn)", ["Paper EOBs from every dental payer", "Checks and lockbox deposits", "Correspondence and denial letters, indexed and categorized"]],
+            ["Paper", "var(--cost)", ["Paper EOBs from every dental payer", "Checks and lockbox deposits", "Correspondence and denial letters, indexed and categorized"]],
             ["Electronic", "var(--arc-1)", ["ERA 835 files, normalized across payers", "EFT and ACH matched to deposits", "Posted to your practice management system"]],
           ] as [string, string, string[]][]
         ).map(([h, c, items]) => (
@@ -459,7 +449,7 @@ export function CompleteSolution() {
             <ul className="mt-3.5 grid gap-2">
               {items.map((i) => (
                 <li key={i} className="flex gap-2.5 text-sm text-[var(--text-mid)]">
-                  <Check size={16} className="mt-0.5 shrink-0 text-[var(--dental-good)]" />
+                  <Check size={16} className="mt-0.5 shrink-0 text-[var(--arc-3)]" />
                   {i}
                 </li>
               ))}
@@ -491,7 +481,7 @@ export function UseCaseCard({ u, full = false }: { u: UseCase; full?: boolean })
   return (
     <div className="glass flex flex-col gap-3 p-6">
       <div>
-        <span className="inline-block rounded-full border border-[rgba(255,143,102,0.35)] bg-[rgba(255,143,102,0.12)] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-[var(--dental-warn)]">
+        <span className="inline-block rounded-full border border-[rgba(255,143,102,0.35)] bg-[rgba(255,143,102,0.12)] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.14em] text-[var(--cost)]">
           Example
         </span>
         <h3 className="mt-2 text-lg font-extrabold">{u.title}</h3>
@@ -514,12 +504,12 @@ export function UseCaseCard({ u, full = false }: { u: UseCase; full?: boolean })
       <div className="mt-auto grid grid-cols-2 gap-2.5">
         <div className="grid gap-0.5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3">
           <span className="text-[0.6rem] font-extrabold uppercase tracking-[0.1em] text-[var(--text-lo)]">Posting cost saved</span>
-          <b className="text-lg tabular-nums text-[var(--dental-good)]">{money.format(r.postSave)}</b>
+          <b className="text-lg tabular-nums text-[var(--arc-3)]">{money.format(r.postSave)}</b>
           <small className="text-[0.7rem] text-[var(--text-lo)]">per year (modeled)</small>
         </div>
         <div className="grid gap-0.5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3">
           <span className="text-[0.6rem] font-extrabold uppercase tracking-[0.1em] text-[var(--text-lo)]">Cash freed up</span>
-          <b className="text-lg tabular-nums text-[var(--dental)]">{money.format(r.freed)}</b>
+          <b className="text-lg tabular-nums text-[var(--arc-1)]">{money.format(r.freed)}</b>
           <small className="text-[0.7rem] text-[var(--text-lo)]">available now (modeled)</small>
         </div>
       </div>

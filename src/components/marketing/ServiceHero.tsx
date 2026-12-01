@@ -29,14 +29,7 @@ const ServiceHero = ({
 }: ServiceHeroProps) => (
   <section className="relative overflow-hidden">
     {/* Localised spotlight */}
-    <div
-      className="pointer-events-none absolute inset-0"
-      aria-hidden="true"
-      style={{
-        background:
-          "radial-gradient(55% 65% at 78% 5%, rgba(0,200,255,0.18), transparent 60%), radial-gradient(45% 55% at 5% 100%, rgba(110,91,255,0.14), transparent 60%)",
-      }}
-    />
+    <div className="arc-wash-hero" aria-hidden="true" />
     <div className="shell relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr]">
       <Reveal>
         <Eyebrow tone="arc" className="mb-5">
@@ -67,7 +60,7 @@ const ServiceHero = ({
             className="absolute -inset-px rounded-2xl opacity-60"
             style={{
               background:
-                "linear-gradient(135deg, rgba(0,200,255,0.18), rgba(110,91,255,0.18), rgba(255,79,163,0.10))",
+                "linear-gradient(135deg, rgba(0,200,230,0.18), rgba(57,147,213,0.18), rgba(126,217,87,0.10))",
               filter: "blur(14px)",
               zIndex: -1,
             }}

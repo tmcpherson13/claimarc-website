@@ -80,7 +80,7 @@ export const DentalWhyPage = () => (
         ).map(([tag, h, p, hi]) => (
           <div key={h} className="glass flex flex-col gap-2.5 p-6">
             {hi ? (
-              <span className="self-start rounded-full border border-[rgba(255,79,163,0.4)] bg-[rgba(255,79,163,0.15)] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[var(--dental)]">
+              <span className="self-start rounded-full border border-[rgba(0,200,230,0.4)] bg-[rgba(0,200,230,0.15)] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[var(--arc-1)]">
                 {tag}
               </span>
             ) : (
@@ -128,7 +128,7 @@ const CalcSwitch = ({ active }: { active: "s" | "p" }) => (
         key={k}
         to={to}
         aria-current={active === k ? "page" : undefined}
-        className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${active === k ? "bg-[rgba(255,79,163,0.16)] text-white" : "text-[var(--text-mid)] hover:text-white"}`}
+        className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${active === k ? "bg-[rgba(0,200,230,0.16)] text-white" : "text-[var(--text-mid)] hover:text-white"}`}
       >
         {label}
       </Link>
@@ -274,7 +274,7 @@ export const DentalPricingPage = () => (
                 ["Claims Accelerator", "AI-priced fee per claim you fund", "1 business day funding target, bi-directional true-up, no new debt or covenants", true],
               ] as [string, string, string, boolean][]
             ).map(([s, how, inc, us]) => (
-              <tr key={s} className={`border-t border-white/[0.08] ${us ? "bg-[rgba(255,79,163,0.06)]" : ""}`}>
+              <tr key={s} className={`border-t border-white/[0.08] ${us ? "bg-[rgba(0,200,230,0.06)]" : ""}`}>
                 <td className="px-4 py-3 font-semibold text-[var(--text-hi)]">{s}</td>
                 <td className="px-4 py-3">{how}</td>
                 <td className="px-4 py-3">{inc}</td>
@@ -350,7 +350,7 @@ export const DentalOnboardingPage = () => (
           ] as [string, string][]
         ).map(([h, p], i) => (
           <li key={h} className="glass grid grid-cols-[40px_1fr] items-start gap-3.5 px-5 py-4">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border-[1.5px] border-[var(--dental)] text-sm font-extrabold">{i + 1}</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border-[1.5px] border-[var(--arc-1)] text-sm font-extrabold">{i + 1}</span>
             <div>
               <h3 className="font-extrabold">{h}</h3>
               <p className="mt-1 text-sm text-[var(--text-mid)]">{p}</p>

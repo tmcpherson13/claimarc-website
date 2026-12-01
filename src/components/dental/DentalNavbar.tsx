@@ -77,7 +77,7 @@ const DentalNavbar = () => {
       <div className="shell-wide flex h-16 items-center gap-4">
         <Link to="/dental" aria-label="ClaimARC Dental home" className="flex shrink-0 items-center gap-2.5">
           <Logo variant="light" kind="horiz" height={34} />
-          <span className="rounded-full border border-[var(--dental)] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[var(--dental)]">
+          <span className="rounded-full border border-[var(--arc-1)] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[var(--arc-1)]">
             Dental
           </span>
         </Link>
@@ -109,7 +109,7 @@ const DentalNavbar = () => {
           </Link>
           <Link
             to={DENTAL_CONTACT}
-            className="rounded-lg bg-gradient-to-r from-[var(--arc-1)] via-[#6e5bff] to-[var(--dental)] px-4 py-2 text-sm font-semibold text-white"
+            className="rounded-lg bg-gradient-to-r from-[var(--arc-1)] via-[var(--arc-2)] to-[var(--arc-3)] px-4 py-2 text-sm font-semibold text-white"
           >
             Book a Demo
           </Link>
@@ -139,7 +139,7 @@ const DentalNavbar = () => {
                     <Link
                       key={i.to}
                       to={i.to}
-                      className={`block rounded-md px-1 py-2 text-base ${pathname === i.to ? "text-[var(--dental)]" : "text-white"}`}
+                      className={`block rounded-md px-1 py-2 text-base ${pathname === i.to ? "text-[var(--arc-1)]" : "text-white"}`}
                     >
                       {i.label}
                     </Link>
@@ -149,7 +149,7 @@ const DentalNavbar = () => {
                 <Link
                   key={n.to}
                   to={n.to}
-                  className={`rounded-md px-1 py-2 text-base ${pathname === n.to ? "text-[var(--dental)]" : "text-white"}`}
+                  className={`rounded-md px-1 py-2 text-base ${pathname === n.to ? "text-[var(--arc-1)]" : "text-white"}`}
                 >
                   {n.label}
                 </Link>
@@ -161,7 +161,7 @@ const DentalNavbar = () => {
             </Link>
             <Link
               to={DENTAL_CONTACT}
-              className="mt-2 rounded-lg bg-gradient-to-r from-[var(--arc-1)] via-[#6e5bff] to-[var(--dental)] px-4 py-3 text-center text-sm font-semibold text-white"
+              className="mt-2 rounded-lg bg-gradient-to-r from-[var(--arc-1)] via-[var(--arc-2)] to-[var(--arc-3)] px-4 py-3 text-center text-sm font-semibold text-white"
             >
               Book a Demo
             </Link>

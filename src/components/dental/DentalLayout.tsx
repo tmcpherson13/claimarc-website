@@ -9,14 +9,14 @@ const DentalFooter = () => (
     <div
       aria-hidden="true"
       className="absolute inset-x-0 top-0 h-px"
-      style={{ background: "linear-gradient(90deg, transparent, var(--arc-1), #6e5bff, var(--dental), transparent)", opacity: 0.7 }}
+      style={{ background: "linear-gradient(90deg, transparent, var(--arc-1), var(--arc-2), var(--arc-3), transparent)", opacity: 0.7 }}
     />
     <div className="shell-wide py-14">
       <div className="grid grid-cols-2 gap-10 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
           <div className="flex items-center gap-2.5">
             <Logo variant="light" kind="horiz" height={40} />
-            <span className="rounded-full border border-[var(--dental)] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[var(--dental)]">
+            <span className="rounded-full border border-[var(--arc-1)] px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-[var(--arc-1)]">
               Dental
             </span>
           </div>

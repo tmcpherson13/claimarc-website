@@ -7,9 +7,9 @@ import { model, money, num } from "./model";
 function Out({ k, v, s, tone }: { k: string; v: string; s: string; tone?: "warm" | "good" }) {
   const cls =
     tone === "warm"
-      ? "border-[rgba(255,143,102,0.35)] bg-[rgba(255,143,102,0.06)] [&_.v]:text-[var(--dental-warn)]"
+      ? "border-[rgba(255,143,102,0.35)] bg-[rgba(255,143,102,0.06)] [&_.v]:text-[var(--cost)]"
       : tone === "good"
-        ? "border-[rgba(95,211,137,0.35)] bg-[rgba(95,211,137,0.06)] [&_.v]:text-[var(--dental-good)]"
+        ? "border-[rgba(126,217,87,0.35)] bg-[rgba(126,217,87,0.06)] [&_.v]:text-[var(--arc-3)]"
         : "border-white/[0.08] bg-white/[0.02]";
   return (
     <div className={`rounded-xl border p-3.5 ${cls}`}>
@@ -70,16 +70,16 @@ const SavingsCalculator = () => {
           </Disclosure>
         </div>
 
-        <p className="text-sm font-bold text-[var(--dental)]">And here's what the same data makes possible:</p>
+        <p className="text-sm font-bold text-[var(--arc-1)]">And here's what the same data makes possible:</p>
 
-        <PanelLabel n={2} title="Cash accelerated" accent="var(--dental)" />
-        <div className="glass p-4" style={{ borderColor: "rgba(255,79,163,0.28)" }}>
+        <PanelLabel n={2} title="Cash accelerated" accent="var(--arc-1)" />
+        <div className="glass p-4" style={{ borderColor: "rgba(0,200,230,0.28)" }}>
           <div className="grid gap-2.5 sm:grid-cols-3">
             <Out k="Waiting on payers today" v={money.format(r.tied)} s={`at ${num.format(days)} days`} tone="warm" />
             <Out k="With ClaimARC" v={money.format(r.tiedWith)} s="at 1 business day (target)" />
             <Out k="Cash freed up" v={money.format(r.freed)} s="available now" tone="good" />
           </div>
-          <p className="mt-3 text-center text-sm font-bold text-[var(--dental)]">
+          <p className="mt-3 text-center text-sm font-bold text-[var(--arc-1)]">
             {r.freed > 0 ? `Every month you wait, about ${money.format(r.freed)} stays with your payers.` : "You're already at Accelerator speed."}
           </p>
           <Disclosure summary="How we calculated this" className="mt-3 text-[0.82rem]">

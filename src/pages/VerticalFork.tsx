@@ -38,14 +38,7 @@ const VerticalFork = () => {
         path="/"
       />
       <div aria-hidden="true" className="mesh-bg" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(40% 45% at 20% 25%, rgba(0,200,255,0.15), transparent 70%), radial-gradient(40% 45% at 80% 75%, rgba(255,79,163,0.14), transparent 70%)",
-        }}
-      />
+      <div aria-hidden="true" className="arc-wash" />
 
       <header className="relative z-10 border-b border-white/[0.06]">
         <div className="shell-wide flex h-16 items-center">
@@ -72,7 +65,7 @@ const VerticalFork = () => {
               onClick={() => storeChoice("medical")}
               className="glass group flex flex-col gap-3 p-7 transition-all duration-200 hover:-translate-y-1 hover:border-white/25 motion-reduce:transform-none"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#00c8ff]/40 bg-[#00c8ff]/10 text-[#00c8ff]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#00c8e6]/40 bg-[#00c8e6]/10 text-[#00c8e6]">
                 <Plus size={22} />
               </span>
               <h2 className="display text-2xl">Medical</h2>
@@ -82,7 +75,7 @@ const VerticalFork = () => {
                 <li>Claim-to-cash conversion &amp; ERA processing</li>
                 <li>Claims acceleration and contract intelligence</li>
               </ul>
-              <span className="mt-auto flex items-center gap-1.5 pt-2 text-sm font-semibold text-[#00c8ff]">
+              <span className="mt-auto flex items-center gap-1.5 pt-2 text-sm font-semibold text-[#00c8e6]">
                 Enter medical <ArrowRight size={15} />
               </span>
             </Link>
@@ -92,7 +85,7 @@ const VerticalFork = () => {
               onClick={() => storeChoice("dental")}
               className="glass group flex flex-col gap-3 p-7 transition-all duration-200 hover:-translate-y-1 hover:border-white/25 motion-reduce:transform-none"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#ff4fa3]/40 bg-[#ff4fa3]/10 text-[#ff4fa3]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#7ed957]/40 bg-[#7ed957]/10 text-[#7ed957]">
                 <ToothIcon size={22} />
               </span>
               <h2 className="display text-2xl">Dental</h2>
@@ -102,7 +95,7 @@ const VerticalFork = () => {
                 <li>Paper EOBs, checks, EFT, ACH and ERA</li>
                 <li>Paid in 1 business day (target), not 30+ days</li>
               </ul>
-              <span className="mt-auto flex items-center gap-1.5 pt-2 text-sm font-semibold text-[#ff4fa3]">
+              <span className="mt-auto flex items-center gap-1.5 pt-2 text-sm font-semibold text-[#7ed957]">
                 Enter dental <ArrowRight size={15} />
               </span>
             </Link>

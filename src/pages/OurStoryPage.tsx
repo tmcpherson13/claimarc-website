@@ -37,6 +37,7 @@ const OurStoryPage = () => (
 
     {/* Hero */}
     <section className="relative overflow-hidden">
+      <div className="arc-wash-hero" aria-hidden="true" />
       <div className="shell relative py-24 md:py-32">
         <Reveal>
           <Eyebrow tone="arc" className="mb-5">Our story</Eyebrow>
