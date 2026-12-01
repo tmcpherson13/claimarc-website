@@ -40,9 +40,9 @@ const VerticalFork = () => {
       <div aria-hidden="true" className="mesh-bg" />
       <div aria-hidden="true" className="arc-wash" />
 
-      <header className="relative z-10 border-b border-white/[0.06]">
+      <header className="relative z-10 border-b border-[#D6E2EB] bg-white">
         <div className="shell-wide flex h-16 items-center">
-          <Logo variant="light" kind="horiz" height={36} />
+          <Logo variant="color" kind="horiz" height={40} />
         </div>
       </header>
 
