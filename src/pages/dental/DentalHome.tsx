@@ -147,7 +147,7 @@ const DentalHome = () => (
             Paper and electronic. <Grad>One vendor.</Grad>
           </>
         }
-        intro="Most posting tools assume your payers have already switched to EFT and leave the rest to your front desk. With two-thirds of dental claim payments still not electronic, that is most of the work."
+        intro="Most posting tools assume your payers have already switched to EFT and leave the rest to your front desk. With two-thirds of dental claim payments still not electronic, we help bridge the gap and streamline the process for you."
       />
       <CompleteSolution />
     </DSection>
