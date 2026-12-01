@@ -731,3 +731,26 @@
     scroll-behavior: auto;
   }
 }
+
+/* ---------------------------------------------------------------- Dental
+ * Dental side accent leans magenta. Scoped to the dental layout so the
+ * medical palette is untouched. */
+:root {
+  --dental: #ff4fa3;
+  --dental-warn: #ff8f66;
+  --dental-good: #5fd389;
+}
+.v-dental ::selection {
+  background: var(--dental);
+  color: #04060c;
+}
+.v-dental input[type="range"] {
+  accent-color: var(--dental);
+}
+.dental-details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.dental-details > summary::-webkit-details-marker {
+  display: none;
+}
