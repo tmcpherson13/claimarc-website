@@ -69,3 +69,64 @@ export const compliance = [
   "HIPAA Compliant",
   "Patent Pending",
 ];
+
+/* ------------------------------------------------------------------ Dental
+ * Dental side of the site. The side is derived from
+ * `pathname.startsWith("/dental")`. Medical config above is unchanged. */
+
+export const VERTICAL_STORAGE_KEY = "claimarc-vertical";
+
+export const dentalServices: NavItem[] = [
+  { label: "Claim to Cash Conversion", to: "/dental/eob-conversion" },
+  { label: "ERA Processing", to: "/dental/era-processing" },
+  { label: "Claims Accelerator", to: "/dental/accelerator" },
+];
+
+export const dentalCalculators: NavItem[] = [
+  { label: "Savings Calculator", to: "/dental/calculator" },
+  { label: "Paper Workload Calculator", to: "/dental/paper-calculator" },
+];
+
+export type DentalNavEntry =
+  | { kind: "link"; label: string; to: string }
+  | { kind: "menu"; label: string; items: NavItem[] };
+
+export const dentalNav: DentalNavEntry[] = [
+  { kind: "link", label: "Home", to: "/dental" },
+  { kind: "menu", label: "Services", items: dentalServices },
+  { kind: "menu", label: "Calculators", items: dentalCalculators },
+  { kind: "link", label: "Use Cases", to: "/dental/use-cases" },
+  { kind: "link", label: "Pricing", to: "/dental/pricing" },
+  { kind: "link", label: "Insights", to: "/dental/insights" },
+  { kind: "link", label: "Why ClaimARC", to: "/dental/why-claimarc" },
+];
+
+export const dentalFooter: { title: string; links: (NavItem & { external?: boolean })[] }[] = [
+  {
+    title: "Services",
+    links: [...dentalServices, { label: "Pricing", to: "/dental/pricing" }],
+  },
+  {
+    title: "Resources",
+    links: [
+      ...dentalCalculators,
+      { label: "Use Cases", to: "/dental/use-cases" },
+      { label: "Insights", to: "/dental/insights" },
+      { label: "Onboarding", to: "/dental/onboarding" },
+      { label: "FAQ", to: "/dental/faq" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "Why ClaimARC", to: "/dental/why-claimarc" },
+      { label: "Contact", to: "/contact?vertical=dental" },
+      { label: "Our Story", to: "/our-story" },
+      { label: "Switch to Medical", to: "/medical" },
+      { label: "Choose a side", to: "/" },
+    ],
+  },
+];
+
+/** Contact link that tags the lead as dental. */
+export const DENTAL_CONTACT = "/contact?vertical=dental";

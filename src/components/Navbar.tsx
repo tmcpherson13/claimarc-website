@@ -41,7 +41,7 @@ const Navbar = () => {
     >
       <div className="shell-wide flex h-16 items-center justify-between gap-6">
         <Link
-          to="/"
+          to="/medical"
           aria-label="ClaimARC home"
           className="shrink-0"
           onClick={scrollTop}
@@ -148,7 +148,13 @@ const Navbar = () => {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center lg:flex">
+          <Link
+            to="/dental"
+            className="mr-3 rounded-full border border-dashed border-[#A5B4C6] px-3 py-1.5 text-xs font-semibold text-[#3C5067] transition-colors hover:border-solid hover:border-[var(--cyan-dk)] hover:text-[var(--cyan-dk)]"
+          >
+            Switch to Dental →
+          </Link>
           <Link
             to="/contact"
             onClick={scrollTop}
@@ -219,6 +225,12 @@ const Navbar = () => {
                 {item.label}
               </Link>
             ))}
+            <Link
+              to="/dental"
+              className="rounded-md px-1 py-2.5 text-base text-[#0F1B2D]"
+            >
+              Switch to Dental →
+            </Link>
             <Link
               to="/contact"
               onClick={scrollTop}
