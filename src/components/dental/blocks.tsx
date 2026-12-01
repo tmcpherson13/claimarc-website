@@ -466,7 +466,7 @@ export function CompleteSolution() {
             { label: "Paper EOBs, checks and letters", them: "Left to your staff", us: "✓ Converted and posted" },
             { label: "Posts into your PMS", them: "Often a short list", us: "✓ Your rules shape every 835" },
             { label: "Cash before the payer pays", them: "—", us: "✓ 1 business day (target)" },
-            { label: "Free parallel test before you commit", them: "Varies", us: "✓ Until output meets your bar" },
+            { label: "Free parallel test before you commit", them: "Varies", us: "✓ Up to 3 rounds of conversion testing" },
           ]}
         />
       </div>

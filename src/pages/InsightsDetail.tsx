@@ -5,6 +5,8 @@ import SeoHead from "@/components/SeoHead";
 import Reveal from "@/components/marketing/Reveal";
 import { Section } from "@/components/marketing/primitives";
 import { insights } from "@/content/insights.generated";
+import { MED_ARTICLES } from "@/content/medical";
+import { MedArticleView } from "@/pages/MedicalResources";
 
 const formatDate = (iso: string) => {
   const d = new Date(iso + "T12:00:00Z");
@@ -25,7 +27,12 @@ const formatSize = (bytes: number) => {
 
 const InsightsDetail = () => {
   const { slug } = useParams();
+  const article = MED_ARTICLES.find((a) => a.slug === slug);
   const paper = insights.find((p) => p.slug === slug);
+
+  if (article) {
+    return <MedArticleView a={article} />;
+  }
 
   if (!paper) {
     return <Navigate to="/insights" replace />;

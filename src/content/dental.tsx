@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { SavingsInputs } from "@/components/dental/model";
+import { PARALLEL_RUN } from "@/config/site";
 
 /* ------------------------------------------------------------------ Sources
  * Neutral, verified sources. URLs must stay exactly as given. */
@@ -143,7 +144,7 @@ export const FAQ: [string, string][] = [
   ],
   [
     "Can we try it before committing?",
-    "Yes. ClaimARC runs against your live remittance in parallel with your current process, at no cost, until the output meets your bar.",
+    `Yes. ${PARALLEL_RUN}`,
   ],
   [
     "Is it HIPAA compliant?",

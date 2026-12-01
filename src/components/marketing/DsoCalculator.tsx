@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Calculator } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 /**
  * DsoCalculator
@@ -95,11 +95,27 @@ function useAnimatedNumber(target: number, durationMs = 700) {
   return value;
 }
 
+/** Read a numeric query param, clamped to the slider's range and step. */
+function param(sp: URLSearchParams, key: string, min: number, max: number, step: number): number | null {
+  const raw = sp.get(key);
+  if (raw === null) return null;
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return null;
+  return Math.min(max, Math.max(min, Math.round(n / step) * step));
+}
+
 const DsoCalculator = () => {
-  const [monthlyClaims, setMonthlyClaims] = useState(PRESETS[0].monthlyClaims);
-  const [avgClaim, setAvgClaim] = useState(PRESETS[0].avgClaim);
-  const [currentDso, setCurrentDso] = useState(PRESETS[0].currentDso);
-  const [activePreset, setActivePreset] = useState<number | null>(0);
+  // Optional deep link, e.g. /calculator?claims=6000&avg=180&dso=50 (used by use cases).
+  const [sp] = useSearchParams();
+  const qClaims = param(sp, "claims", 1000, 500_000, 1000);
+  const qAvg = param(sp, "avg", 50, 2000, 10);
+  const qDso = param(sp, "dso", 15, 120, 1);
+  const fromQuery = qClaims !== null || qAvg !== null || qDso !== null;
+
+  const [monthlyClaims, setMonthlyClaims] = useState(qClaims ?? PRESETS[0].monthlyClaims);
+  const [avgClaim, setAvgClaim] = useState(qAvg ?? PRESETS[0].avgClaim);
+  const [currentDso, setCurrentDso] = useState(qDso ?? PRESETS[0].currentDso);
+  const [activePreset, setActivePreset] = useState<number | null>(fromQuery ? null : 0);
 
   const applyPreset = (i: number) => {
     const p = PRESETS[i];
@@ -239,7 +255,7 @@ const DsoCalculator = () => {
           <div className="space-y-3">
             <CompareBar
               label="Stuck in A/R today"
-              sub={`${currentDso} days · industry default`}
+              sub={`${currentDso} days · today`}
               value={fmt$(result.cashStuckAtCurrent)}
               widthPct={currentBarPct}
               tone="warn"

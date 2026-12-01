@@ -5,6 +5,8 @@ import SeoHead from "@/components/SeoHead";
 import Reveal from "@/components/marketing/Reveal";
 import { Section, SectionHeading } from "@/components/marketing/primitives";
 import { insights } from "@/content/insights.generated";
+import { MED_ARTICLES } from "@/content/medical";
+import { MedArticleCard } from "@/pages/MedicalResources";
 
 /* Format a YYYY-MM-DD date as e.g. "April 15, 2026" with month/day/year
    columns kept stable for the journal layout. */
@@ -33,26 +35,29 @@ const InsightsIndex = () => (
       path="/insights"
     />
 
-    <Section tone="light" className="pt-24 md:pt-28">
+    <Section tone="light" className="pt-24 pb-12 md:pt-28 md:pb-14">
       <SectionHeading
         as="h1"
         eyebrow="Insights"
         title={<>Research, regulatory notes, and <span className="arc-text">revenue cycle reads.</span></>}
-        intro="Periodic papers from the ClaimARC research team — quantitative reads on payer behavior, denial trends, and where AI is reshaping the revenue cycle. Open the PDF for the full analysis."
+        intro="Short reads and research papers from the ClaimARC team on payment timing, the paper that's left in medical remittance, and what cash really costs."
       />
     </Section>
 
-    {/* Journal-style list */}
+    {/* Short reads */}
     <Section tone="light" className="pt-0">
-      {insights.length === 0 ? (
-        <p className="max-w-xl text-[var(--text-mid)]">
-          We're publishing our first paper shortly. Check back soon, or{" "}
-          <Link to="/contact" className="font-semibold text-[var(--arc-1)] underline underline-offset-4">
-            ask us what's in the queue
-          </Link>
-          .
-        </p>
-      ) : (
+      <div className="grid gap-5 md:grid-cols-3">
+        {MED_ARTICLES.map((a) => (
+          <MedArticleCard key={a.slug} a={a} />
+        ))}
+      </div>
+    </Section>
+
+    {/* Journal-style list of research papers (PDFs) */}
+    {insights.length > 0 && (
+    <Section tone="light" className="pt-0">
+      <p className="mb-6 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[var(--text-lo)]">Research papers</p>
+      {(
         <ul className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
           {insights.map((p, i) => (
             <Reveal key={p.slug} delay={i * 60} as="li" className="block">
@@ -107,6 +112,7 @@ const InsightsIndex = () => (
         </ul>
       )}
     </Section>
+    )}
 
     <Section tone="mist">
       <div className="flex flex-col items-start gap-4">

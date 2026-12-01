@@ -23,7 +23,7 @@ const implementationPillars = [
     icon: FlaskConical,
     accent: "var(--arc-3)",
     title: "Free parallel testing",
-    body: "Run ClaimARC against your live remittance in parallel with your current process — at no cost — until output meets your bar. You only commit when the numbers prove themselves.",
+    body: "Run ClaimARC beside your current process at no cost. For EOB and correspondence conversion, that includes up to 3 rounds of testing to perfect your business rules and file transfers; most clients need 1 or 2. You only commit when the numbers prove themselves.",
     footnote: "Prove it before you commit.",
   },
   {

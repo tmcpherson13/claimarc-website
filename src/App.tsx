@@ -17,6 +17,7 @@ import InsightsIndex from "./pages/InsightsIndex";
 import InsightsDetail from "./pages/InsightsDetail";
 import NotFound from "./pages/NotFound";
 import VerticalFork from "./pages/VerticalFork";
+import { MedCalculatorPage, MedFaqPage, MedPricingPage, MedUseCasesPage } from "./pages/MedicalResources";
 import DentalHome from "./pages/dental/DentalHome";
 import { DentalAcceleratorPage, DentalEobPage, DentalEraPage } from "./pages/dental/DentalServicePages";
 import {
@@ -52,6 +53,10 @@ const App = () => (
           <Route path="/our-story" element={<OurStoryPage />} />
           <Route path="/insights" element={<InsightsIndex />} />
           <Route path="/insights/:slug" element={<InsightsDetail />} />
+          <Route path="/pricing" element={<MedPricingPage />} />
+          <Route path="/use-cases" element={<MedUseCasesPage />} />
+          <Route path="/calculator" element={<MedCalculatorPage />} />
+          <Route path="/faq" element={<MedFaqPage />} />
           <Route path="/contact" element={<ContactPage />} />
 
           {/* Dental */}
@@ -70,7 +75,6 @@ const App = () => (
           <Route path="/dental/insights/:slug" element={<DentalArticlePage />} />
 
           {/* Legacy short-link redirects */}
-          <Route path="/pricing" element={<Navigate to="/contact" replace />} />
           <Route path="/about" element={<Navigate to="/why-claimarc" replace />} />
           <Route path="/leadership" element={<Navigate to="/our-story" replace />} />
 

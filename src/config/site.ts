@@ -58,11 +58,24 @@ export const services: ServiceNavItem[] = [
   },
 ];
 
+// Medical header, left to right: Services ▾ · Pricing · Resources ▾ · Why ClaimARC · Our Story
+export const resourcesNav: NavItem[] = [
+  { label: "Insights", to: "/insights" },
+  { label: "Use Cases", to: "/use-cases" },
+  { label: "Calculator", to: "/calculator" },
+  { label: "FAQ", to: "/faq" },
+];
+
+export const pricingNav: NavItem = { label: "Pricing", to: "/pricing" };
+
 export const primaryNav: NavItem[] = [
   { label: "Why ClaimARC", to: "/why-claimarc" },
-  { label: "Insights", to: "/insights" },
   { label: "Our Story", to: "/our-story" },
 ];
+
+/** Free parallel run wording — the same offer on medical and dental. */
+export const PARALLEL_RUN =
+  "ClaimARC runs beside your current process at no cost. For EOB and correspondence conversion, that includes up to 3 rounds of testing to perfect your business rules and file transfers. Most clients need 1 or 2.";
 
 export const compliance = [
   "SOC 2 Type II",

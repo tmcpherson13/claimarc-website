@@ -21,7 +21,7 @@ import {
   UseCaseCard,
 } from "@/components/dental/blocks";
 import { ARTICLES, FAQ, USE_CASES } from "@/content/dental";
-import { DENTAL_CONTACT } from "@/config/site";
+import { DENTAL_CONTACT, PARALLEL_RUN } from "@/config/site";
 
 /* -------------------------------------------------------------- Why ClaimARC */
 
@@ -307,7 +307,7 @@ export const DentalPricingPage = () => (
       <Head eyebrow="FAQ" title="Pricing questions." />
       <FaqList
         items={[
-          ["Do we pay anything during the parallel run?", "No. ClaimARC runs beside your current process at no cost until the output meets your bar."],
+          ["Do we pay anything during the parallel run?", `No. ${PARALLEL_RUN}`],
           ["How is the acceleration fee set?", "AI scores each claim for propensity to pay. Lower-risk claims cost less, and the cleaner your data, the lower your cost. You see the fee before you choose to fund."],
           ["Do we have to accelerate every claim?", "No. You choose which claims to fund, if any. Conversion and ERA Processing work on their own."],
           ["Is there a long-term contract?", "We'll cover terms in your working session."],
@@ -345,7 +345,7 @@ export const DentalOnboardingPage = () => (
             ["Implementation playbook", "Connectivity, security, SLAs and escalation paths documented end to end before a single file moves."],
             ["Your rules, encoded", "Posting logic, payer mappings, exception handling and adjustment codes set to your specifications."],
             ["Connectivity", "SFTP from your lockbox, bank or scanner; ERA feeds from your clearinghouse. Bank, clearinghouse and lockbox agnostic."],
-            ["Free parallel run", "ClaimARC runs against your live remittance beside your current process, at no cost, until output meets your bar."],
+            ["Free parallel run", PARALLEL_RUN],
             ["Go live, then accelerate", "Switch posting over, then turn on the Accelerator for the claims you choose."],
           ] as [string, string][]
         ).map(([h, p], i) => (

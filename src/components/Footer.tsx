@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
-import { COMPANY, compliance, primaryNav, services } from "@/config/site";
+import { COMPANY, compliance, pricingNav, primaryNav, resourcesNav, services } from "@/config/site";
 
 const Footer = () => {
   return (
@@ -17,7 +17,7 @@ const Footer = () => {
       />
 
       <div className="shell-wide py-14">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div>
             <Logo variant="light" kind="horiz" height={44} />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-[var(--text-lo)]">
@@ -50,7 +50,25 @@ const Footer = () => {
               Company
             </p>
             <ul className="space-y-2.5">
-              {primaryNav.map((item) => (
+              {[pricingNav, ...primaryNav].map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="text-sm text-[var(--text-mid)] transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-[var(--text-lo)]">
+              Resources
+            </p>
+            <ul className="space-y-2.5">
+              {resourcesNav.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}

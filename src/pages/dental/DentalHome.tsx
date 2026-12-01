@@ -221,7 +221,7 @@ const DentalHome = () => (
         items={[
           ["Send sample files", "A few weeks of EOBs, checks and ERAs."],
           ["We encode your rules", "Posting logic, payer mappings, adjustment codes."],
-          ["Free parallel run", "ClaimARC runs beside your current process at no cost."],
+          ["Free parallel run", "At no cost, with up to 3 rounds of conversion testing. Most clients need 1 or 2."],
           ["Go live", "Commit only when output meets your bar."],
         ]}
       />
