@@ -12,9 +12,9 @@ function Out({ k, v, s, tone }: { k: string; v: string; s: string; tone?: "warm"
         ? "border-[rgba(126,217,87,0.35)] bg-[rgba(126,217,87,0.06)] [&_.v]:text-[var(--arc-3)]"
         : "border-white/[0.08] bg-white/[0.02]";
   return (
-    <div className={`rounded-xl border p-3.5 ${cls}`}>
+    <div className={`flex flex-col rounded-xl border p-3.5 ${cls}`}>
       <div className="text-[0.62rem] font-extrabold uppercase tracking-[0.08em] text-[var(--text-lo)]">{k}</div>
-      <div className="v mt-1.5 text-[1.4rem] font-extrabold leading-tight tabular-nums" aria-live="polite">
+      <div className="v mt-auto pt-1.5 text-[1.4rem] font-extrabold leading-tight tabular-nums" aria-live="polite">
         {v}
       </div>
       <div className="mt-1 text-[0.7rem] text-[var(--text-lo)]">{s}</div>

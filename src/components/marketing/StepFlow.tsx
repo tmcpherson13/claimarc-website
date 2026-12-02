@@ -52,7 +52,7 @@ const StepFlow = ({ steps }: { steps: FlowStep[] }) => (
       {steps.map((step, i) => {
         const color = nodeColors[i % nodeColors.length];
         return (
-          <Reveal key={step.title} delay={i * 80} className="relative">
+          <Reveal key={step.title} delay={i * 80} className="relative flex flex-col">
             <div
               className="mb-4 flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white md:hidden"
               style={{
@@ -68,11 +68,11 @@ const StepFlow = ({ steps }: { steps: FlowStep[] }) => (
             <p className="mt-1 text-sm font-semibold text-[var(--text-mid)]">
               {step.lead}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--text-lo)]">
+            <p className="mb-4 mt-3 text-sm leading-relaxed text-[var(--text-lo)]">
               {step.body}
             </p>
             <p
-              className="mt-4 border-t border-white/[0.08] pt-3 text-xs font-semibold"
+              className="mt-auto border-t border-white/[0.08] pt-3 text-xs font-semibold"
               style={{ color }}
             >
               {step.footnote}

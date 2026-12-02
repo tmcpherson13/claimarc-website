@@ -25,7 +25,7 @@ const steps = [
   {
     title: "Extract",
     lead: "Our platform processes",
-    body: "ML data-lifting pulls every data element from most images. Each file is quality-checked and structured for clean 835 generation.",
+    body: "ML data-lifting pulls every data element from most images, and our claims specialists complete what the models can't. Each file is quality-checked and structured for clean 835 generation.",
     footnote: "Builds your intelligence layer.",
   },
   {

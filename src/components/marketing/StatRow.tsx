@@ -16,7 +16,7 @@ const StatRow = ({ stats, className = "" }: { stats: StatItem[]; className?: str
           <Reveal
             key={s.label}
             delay={i * 90}
-            className="px-6 py-8 text-center sm:px-8"
+            className="flex flex-col px-6 py-8 text-center sm:px-8"
           >
             <dt
               className="display text-4xl tracking-tight md:text-5xl"
@@ -28,7 +28,7 @@ const StatRow = ({ stats, className = "" }: { stats: StatItem[]; className?: str
               {s.label}
             </dd>
             {s.note && (
-              <dd className="mt-1 text-xs text-[var(--text-lo)]">{s.note}</dd>
+              <dd className="mt-auto pt-1 text-xs text-[var(--text-lo)]">{s.note}</dd>
             )}
           </Reveal>
         ))}

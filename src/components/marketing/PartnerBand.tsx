@@ -49,7 +49,7 @@ const PartnerBand = () => (
           >
             <Icon size={22} className="text-[var(--arc-1)] opacity-80" strokeWidth={1.5} />
             <p className="mt-1 text-sm font-semibold text-[var(--text-hi)]">{name}</p>
-            <p className="text-[0.7rem] text-[var(--text-lo)]">{tag}</p>
+            <p className="mt-auto text-[0.7rem] text-[var(--text-lo)]">{tag}</p>
           </div>
         ))}
       </div>
