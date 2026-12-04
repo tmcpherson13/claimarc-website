@@ -56,6 +56,13 @@ Deno.serve(async (req) => {
     auth: { persistSession: false },
   });
 
+  // Vertical ("medical" | "dental") is sent by the site's contact form. It is
+  // not a DB column; it's included in notifications and appended to `source`.
+  const vertical = str(payload.vertical, 20) === "dental" ? "dental" : "medical";
+  if (vertical === "dental" && !(record.source ?? "").includes("vertical=dental")) {
+    record.source = `${record.source ?? ""} [vertical=dental]`.trim();
+  }
+
   const { error } = await supabase.from("contact_submissions").insert(record);
   if (error) {
     console.error("Insert failed:", error.message);
@@ -70,7 +77,7 @@ Deno.serve(async (req) => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          text: `New ClaimARC demo request — ${record.name} (${record.organization}) · ${record.email}${record.interest ? ` · ${record.interest}` : ""}`,
+          text: `New ClaimARC${vertical === "dental" ? " DENTAL" : ""} demo request — ${record.name} (${record.organization}) · ${record.email}${record.interest ? ` · ${record.interest}` : ""}`,
         }),
       });
     } catch (e) {
@@ -91,6 +98,7 @@ Deno.serve(async (req) => {
         ["Claim volume", record.claim_volume],
         ["Interested in", record.interest],
         ["Message", record.message],
+        ["Vertical", vertical],
         ["Source", record.source],
       ].filter(([, v]) => v);
 

@@ -86,7 +86,7 @@ const DenialCrisis = () => (
 
     <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {stats.map((s, i) => (
-        <Reveal key={s.label} delay={i * 80}>
+        <Reveal key={s.label} delay={i * 80} className="h-full">
           <div className="group relative h-full overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] p-6 backdrop-blur-xl transition-colors hover:border-white/15">
             {/* Accent wash */}
             <div
@@ -96,9 +96,9 @@ const DenialCrisis = () => (
                 background: `radial-gradient(70% 60% at 0% 0%, ${s.accent}33, transparent 60%)`,
               }}
             />
-            <div className="relative">
+            <div className="relative flex h-full flex-col">
               <div
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg"
+                className="inline-flex h-9 w-9 self-start items-center justify-center rounded-lg"
                 style={{
                   background: `${s.accent}1A`,
                   color: s.accent,
@@ -118,10 +118,10 @@ const DenialCrisis = () => (
               <p className="mt-3 text-sm font-semibold uppercase tracking-[0.12em] text-[var(--text-hi)]">
                 {s.label}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-mid)]">
+              <p className="mb-4 mt-2 text-sm leading-relaxed text-[var(--text-mid)]">
                 {s.detail}
               </p>
-              <p className="mono mt-4 text-[0.62rem] uppercase tracking-[0.16em] text-[var(--text-lo)]">
+              <p className="mono mt-auto text-[0.62rem] uppercase tracking-[0.16em] text-[var(--text-lo)]">
                 Source · {s.source}
               </p>
             </div>

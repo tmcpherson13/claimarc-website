@@ -67,7 +67,7 @@ const Index = () => (
     <SeoHead
       title="ClaimARC — Claim Payment Acceleration in 1 Business Day"
       description="ClaimARC is the AI-powered claim payment acceleration platform for healthcare. Get paid in 1 business day, powered by claim-to-cash conversion, correspondence indexing, and ERA processing."
-      path="/"
+      path="/medical"
     />
     <div className="home-dot-grid">
 

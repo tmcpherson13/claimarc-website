@@ -22,7 +22,7 @@ const ValueCards = ({ cards, columns = 3 }: { cards: ValueCard[]; columns?: 2 | 
         <Reveal
           key={c.title}
           delay={i * 80}
-          className="glass relative p-7 transition-all duration-300 hover:border-white/15"
+          className="glass relative flex flex-col p-7 transition-all duration-300 hover:border-white/15"
         >
           <div
             className="mb-5 h-1 w-12 rounded-full"
@@ -50,11 +50,11 @@ const ValueCards = ({ cards, columns = 3 }: { cards: ValueCard[]; columns?: 2 | 
           <h3 className="mt-4 text-base font-bold uppercase tracking-wide text-[var(--text-hi)]">
             {c.title}
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--text-mid)]">
+          <p className="mb-4 mt-3 text-sm leading-relaxed text-[var(--text-mid)]">
             {c.body}
           </p>
           {c.footnote && (
-            <p className="mt-4 text-xs font-semibold" style={{ color: accent }}>
+            <p className="mt-auto text-xs font-semibold" style={{ color: accent }}>
               {c.footnote}
             </p>
           )}

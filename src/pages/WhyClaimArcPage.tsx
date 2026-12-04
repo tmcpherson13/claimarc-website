@@ -21,7 +21,7 @@ import { compliance } from "@/config/site";
  */
 const pipeline = [
   { label: "Paper & ERA", sub: "Remittance in", color: "var(--text-lo)", note: "Expensive to process manually, invisible to most systems. This is where most organizations leave value on the table.", foot: "The starting point." },
-  { label: "Conversion Platform", sub: "Structured 835s", color: "var(--arc-1)", note: "AI converts paper to structured, auto-postable 835 files in 24–48 hours with your business rules applied. Output returned to your SFTP.", foot: "Builds the data asset." },
+  { label: "Conversion Platform", sub: "Structured 835s", color: "var(--arc-1)", note: "AI converts paper to structured, auto-postable 835 files, and our claims specialists complete whatever the models can't. Delivered in 24–48 hours with your business rules applied, returned to your SFTP.", foot: "Builds the data asset." },
   { label: "AI Scoring", sub: "Propensity to pay", color: "var(--arc-2)", key: true, note: "Remittance history trains ML models that predict propensity to pay — per claim, per payer, per procedure. The more you process, the smarter it gets.", foot: "More data = lower cost." },
   { label: "Accelerator", sub: "Funded in 1 day*", color: "var(--lime)", note: "Selected claims funded in 1 business day (target) at a fraction of LOC or factoring cost. Bi-directional true-up built in. Funds directly to you.", foot: "Always in your favor." },
 ];
@@ -110,8 +110,8 @@ const WhyClaimArcPage = () => (
               <p className="text-base font-bold uppercase tracking-wide">{p.label}</p>
               <p className="text-xs text-[var(--ink-0)]/75">{p.sub}</p>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-mid)]">{p.note}</p>
-            <p className="mt-4 border-t border-white/[0.08] pt-3 text-xs font-semibold text-[var(--arc-1)]">
+            <p className="mb-4 mt-4 text-sm leading-relaxed text-[var(--text-mid)]">{p.note}</p>
+            <p className="mt-auto border-t border-white/[0.08] pt-3 text-xs font-semibold text-[var(--arc-1)]">
               {p.foot}
             </p>
           </Reveal>

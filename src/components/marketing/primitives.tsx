@@ -159,7 +159,7 @@ const btnBase =
 const btnVariant: Record<BtnVariant, string> = {
   // Primary CTA — signature gradient with glow
   primary:
-    "text-white shadow-[0_0_0_1px_rgba(255,255,255,0.10)_inset,0_10px_30px_-10px_rgba(0,200,255,0.55)] bg-gradient-to-r from-[var(--arc-1)] via-[var(--arc-2)] to-[var(--arc-3)] bg-[length:200%_100%] bg-left hover:bg-right hover:shadow-[0_0_0_1px_rgba(255,255,255,0.18)_inset,0_18px_44px_-12px_rgba(110,91,255,0.7)] focus-visible:ring-[var(--arc-1)]",
+    "text-white shadow-[0_0_0_1px_rgba(255,255,255,0.10)_inset,0_10px_30px_-10px_rgba(0,200,255,0.55)] bg-gradient-to-r from-[var(--arc-1)] via-[var(--arc-2)] to-[var(--arc-3)] bg-[length:200%_100%] bg-left hover:bg-right hover:shadow-[0_0_0_1px_rgba(255,255,255,0.18)_inset,0_18px_44px_-12px_rgba(57,147,213,0.7)] focus-visible:ring-[var(--arc-1)]",
   // Secondary — hairline border, light fill on hover
   secondary:
     "border border-white/15 bg-white/[0.03] text-[var(--text-hi)] hover:border-white/30 hover:bg-white/[0.06] focus-visible:ring-white",

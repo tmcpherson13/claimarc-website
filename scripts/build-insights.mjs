@@ -45,6 +45,15 @@ const STATIC_ROUTES = [
   { loc: "/our-story",      freq: "monthly", priority: "0.6" },
   { loc: "/contact",        freq: "monthly", priority: "0.7" },
   { loc: "/insights",       freq: "weekly",  priority: "0.8" },
+  { loc: "/medical",        freq: "weekly",  priority: "0.9" },
+  { loc: "/pricing",        freq: "monthly", priority: "0.8" },
+  { loc: "/use-cases",      freq: "monthly", priority: "0.7" },
+  { loc: "/calculator",     freq: "monthly", priority: "0.7" },
+  { loc: "/faq",            freq: "monthly", priority: "0.6" },
+  // Short-read articles (defined in src/content/medical.tsx)
+  { loc: "/insights/the-55-day-wait", freq: "monthly", priority: "0.6" },
+  { loc: "/insights/factoring-credit-lines-or-acceleration", freq: "monthly", priority: "0.6" },
+  { loc: "/insights/medical-is-78-percent-electronic", freq: "monthly", priority: "0.6" },
 ];
 
 /** Filename pattern: YYYY-MM-DD_slug.pdf (date optional). */

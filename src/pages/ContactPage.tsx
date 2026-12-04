@@ -2,10 +2,11 @@ import { FormEvent, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CalendarClock, CheckCircle2, Loader2, Mail } from "lucide-react";
 import Layout from "@/components/Layout";
+import DentalLayout from "@/components/dental/DentalLayout";
 import SeoHead from "@/components/SeoHead";
 import Reveal from "@/components/marketing/Reveal";
 import { Eyebrow } from "@/components/marketing/primitives";
-import { COMPANY, services } from "@/config/site";
+import { COMPANY, dentalServices, services } from "@/config/site";
 import { supabase } from "@/integrations/supabase/client";
 
 const mailtoFallback = (form: {
@@ -57,6 +58,31 @@ const serviceOptions = [
   "Not sure yet — let's talk",
 ];
 
+const dentalServiceOptions = [
+  "Claims Accelerator — dental payment in 1 business day (target)",
+  "Claim to Cash Conversion — dental paper EOBs, checks & correspondence to 835",
+  "ERA Processing — dental 835 normalization & posting",
+  "The full dental platform",
+  "Pricing on my volume",
+  "Not sure yet — let's talk",
+];
+
+const dentalRoles = [
+  "Practice owner / Dentist",
+  "Office manager",
+  "DSO executive / CFO",
+  "Billing or RCM lead",
+  "Other",
+];
+
+const dentalVolumes = [
+  "Under 500 claims / month",
+  "500–2,500 claims / month",
+  "2,500–10,000 claims / month",
+  "10,000+ claims / month",
+  "Not sure",
+];
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const labelCls = "mb-1.5 block text-sm font-medium text-[var(--text-mid)]";
@@ -65,8 +91,21 @@ const inputCls =
 
 const ContactPage = () => {
   const [params] = useSearchParams();
+  const vertical = params.get("vertical") === "dental" ? "dental" : "medical";
+  const isDental = vertical === "dental";
+  const opts = isDental ? dentalServiceOptions : serviceOptions;
+  const roleOpts = isDental ? dentalRoles : roles;
+  const volumeOpts = isDental ? dentalVolumes : volumes;
+  const PageLayout = isDental ? DentalLayout : Layout;
   const initialService = useMemo(() => {
     const s = params.get("service");
+    if (params.get("vertical") === "dental") {
+      if (s === "accelerator") return dentalServiceOptions[0];
+      if (s === "eob" || s === "conversion") return dentalServiceOptions[1];
+      if (s === "era") return dentalServiceOptions[2];
+      if (s === "pricing") return dentalServiceOptions[4];
+      return "";
+    }
     if (s === "accelerator") return serviceOptions[0];
     if (s === "eob" || s === "conversion") return serviceOptions[1];
     if (s === "era") return serviceOptions[2];
@@ -112,6 +151,7 @@ const ContactPage = () => {
           interest: form.service,
           message: form.message,
           company_website: form.company_website,
+          vertical,
           source: typeof window !== "undefined" ? window.location.pathname + window.location.search : "/contact",
         },
       });
@@ -130,7 +170,7 @@ const ContactPage = () => {
   };
 
   return (
-    <Layout>
+    <PageLayout>
       <SeoHead
         title="Contact Us — ClaimARC"
         description="Talk to the ClaimARC team about AI-powered claim payment acceleration, claim-to-cash conversion, and ERA processing. Book a 30-minute working session and see the model against your own numbers."
@@ -138,14 +178,7 @@ const ContactPage = () => {
       />
 
       <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0"
-          aria-hidden="true"
-          style={{
-            background:
-              "radial-gradient(55% 70% at 85% 0%, rgba(0,200,255,0.18), transparent 60%), radial-gradient(45% 60% at 0% 100%, rgba(110,91,255,0.14), transparent 60%)",
-          }}
-        />
+        <div className="arc-wash-hero" aria-hidden="true" />
         <div className="shell relative grid gap-12 py-20 md:py-24 lg:grid-cols-[1fr_1.1fr]">
           <Reveal>
             <Eyebrow tone="arc" className="mb-5">Talk to ClaimARC</Eyebrow>
@@ -229,14 +262,14 @@ const ContactPage = () => {
                       <label htmlFor="role" className={labelCls}>Your role</label>
                       <select id="role" value={form.role} onChange={set("role")} className={inputCls}>
                         <option value="" className="bg-[var(--ink-1)] text-[var(--text-hi)]">Select…</option>
-                        {roles.map((r) => <option key={r} value={r} className="bg-[var(--ink-1)] text-[var(--text-hi)]">{r}</option>)}
+                        {roleOpts.map((r) => <option key={r} value={r} className="bg-[var(--ink-1)] text-[var(--text-hi)]">{r}</option>)}
                       </select>
                     </div>
                     <div>
                       <label htmlFor="volume" className={labelCls}>Monthly claim volume</label>
                       <select id="volume" value={form.volume} onChange={set("volume")} className={inputCls}>
                         <option value="" className="bg-[var(--ink-1)] text-[var(--text-hi)]">Select…</option>
-                        {volumes.map((v) => <option key={v} value={v} className="bg-[var(--ink-1)] text-[var(--text-hi)]">{v}</option>)}
+                        {volumeOpts.map((v) => <option key={v} value={v} className="bg-[var(--ink-1)] text-[var(--text-hi)]">{v}</option>)}
                       </select>
                     </div>
                   </div>
@@ -245,7 +278,7 @@ const ContactPage = () => {
                     <label htmlFor="service" className={labelCls}>What are you most interested in?</label>
                     <select id="service" value={form.service} onChange={set("service")} className={inputCls}>
                       <option value="">Select…</option>
-                      {serviceOptions.map((s) => <option key={s} value={s} className="bg-[var(--ink-1)] text-[var(--text-hi)]">{s}</option>)}
+                      {opts.map((s) => <option key={s} value={s} className="bg-[var(--ink-1)] text-[var(--text-hi)]">{s}</option>)}
                     </select>
                   </div>
 
@@ -300,7 +333,7 @@ const ContactPage = () => {
       <div className="border-y border-white/[0.06] bg-white/[0.015] backdrop-blur-xl">
         <div className="shell flex flex-wrap items-center gap-x-6 gap-y-2 py-5 text-sm">
           <span className="font-semibold text-[var(--text-hi)]">Exploring a specific service?</span>
-          {services.map((s) => (
+          {(isDental ? dentalServices : services).map((s) => (
             <a
               key={s.to}
               href={s.to}
@@ -311,7 +344,7 @@ const ContactPage = () => {
           ))}
         </div>
       </div>
-    </Layout>
+    </PageLayout>
   );
 };
 

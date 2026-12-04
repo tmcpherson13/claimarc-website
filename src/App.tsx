@@ -16,6 +16,21 @@ import ContactPage from "./pages/ContactPage";
 import InsightsIndex from "./pages/InsightsIndex";
 import InsightsDetail from "./pages/InsightsDetail";
 import NotFound from "./pages/NotFound";
+import VerticalFork from "./pages/VerticalFork";
+import { MedCalculatorPage, MedFaqPage, MedPricingPage, MedUseCasesPage } from "./pages/MedicalResources";
+import DentalHome from "./pages/dental/DentalHome";
+import { DentalAcceleratorPage, DentalEobPage, DentalEraPage } from "./pages/dental/DentalServicePages";
+import {
+  DentalArticlePage,
+  DentalCalculatorPage,
+  DentalFaqPage,
+  DentalInsightsPage,
+  DentalOnboardingPage,
+  DentalPaperCalculatorPage,
+  DentalPricingPage,
+  DentalUseCasesPage,
+  DentalWhyPage,
+} from "./pages/dental/DentalPages";
 
 const queryClient = new QueryClient();
 
@@ -28,7 +43,8 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/" element={<VerticalFork />} />
+          <Route path="/medical" element={<Index />} />
           <Route path="/eob-conversion" element={<EobConversionPage />} />
           <Route path="/era-processing" element={<EraProcessingPage />} />
           <Route path="/accelerator" element={<AcceleratorPage />} />
@@ -37,10 +53,28 @@ const App = () => (
           <Route path="/our-story" element={<OurStoryPage />} />
           <Route path="/insights" element={<InsightsIndex />} />
           <Route path="/insights/:slug" element={<InsightsDetail />} />
+          <Route path="/pricing" element={<MedPricingPage />} />
+          <Route path="/use-cases" element={<MedUseCasesPage />} />
+          <Route path="/calculator" element={<MedCalculatorPage />} />
+          <Route path="/faq" element={<MedFaqPage />} />
           <Route path="/contact" element={<ContactPage />} />
 
+          {/* Dental */}
+          <Route path="/dental" element={<DentalHome />} />
+          <Route path="/dental/eob-conversion" element={<DentalEobPage />} />
+          <Route path="/dental/era-processing" element={<DentalEraPage />} />
+          <Route path="/dental/accelerator" element={<DentalAcceleratorPage />} />
+          <Route path="/dental/calculator" element={<DentalCalculatorPage />} />
+          <Route path="/dental/paper-calculator" element={<DentalPaperCalculatorPage />} />
+          <Route path="/dental/use-cases" element={<DentalUseCasesPage />} />
+          <Route path="/dental/pricing" element={<DentalPricingPage />} />
+          <Route path="/dental/onboarding" element={<DentalOnboardingPage />} />
+          <Route path="/dental/why-claimarc" element={<DentalWhyPage />} />
+          <Route path="/dental/faq" element={<DentalFaqPage />} />
+          <Route path="/dental/insights" element={<DentalInsightsPage />} />
+          <Route path="/dental/insights/:slug" element={<DentalArticlePage />} />
+
           {/* Legacy short-link redirects */}
-          <Route path="/pricing" element={<Navigate to="/contact" replace />} />
           <Route path="/about" element={<Navigate to="/why-claimarc" replace />} />
           <Route path="/leadership" element={<Navigate to="/our-story" replace />} />
 

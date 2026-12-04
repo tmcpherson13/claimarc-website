@@ -20,14 +20,7 @@ const CtaBand = ({
 }: CtaBandProps) => (
   <section className="relative overflow-hidden">
     {/* Gradient backdrop */}
-    <div
-      className="pointer-events-none absolute inset-0"
-      aria-hidden="true"
-      style={{
-        background:
-          "radial-gradient(60% 80% at 15% 0%, rgba(0,200,255,0.18), transparent 60%), radial-gradient(50% 70% at 90% 100%, rgba(255,79,163,0.14), transparent 60%), radial-gradient(40% 50% at 50% 50%, rgba(110,91,255,0.12), transparent 70%)",
-      }}
-    />
+    <div className="arc-wash" aria-hidden="true" />
     {/* Top + bottom signature hairlines */}
     <div
       aria-hidden="true"
