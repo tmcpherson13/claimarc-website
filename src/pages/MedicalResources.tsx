@@ -260,7 +260,18 @@ export const MedPricingPage = () => (
     />
     <Section tone="elev" className="!pt-6 md:!pt-10">
       <SectionHeading eyebrow="How it's priced" title="Four services. Each priced on what drives its cost." />
-      <div className="glass mt-10 overflow-x-auto">
+      <div className="mt-10 grid gap-3 md:hidden">
+        {pricingRows.map(([s, how, inc, hl]) => (
+          <div key={s} className={`glass p-4 text-sm ${hl ? "bg-[rgba(0,200,230,0.06)]" : ""}`}>
+            <h3 className="font-semibold text-[var(--text-hi)]">{s}</h3>
+            <p className="mt-2 text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">How it's priced</p>
+            <p className="mt-0.5 text-[var(--text-mid)]">{how}</p>
+            <p className="mt-2 text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">What's included</p>
+            <p className="mt-0.5 text-[var(--text-mid)]">{inc}</p>
+          </div>
+        ))}
+      </div>
+      <div className="glass mt-10 hidden overflow-x-auto md:block">
         <table className="w-full min-w-[600px] border-collapse text-sm">
           <thead>
             <tr className="text-left text-[0.66rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">

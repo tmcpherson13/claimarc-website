@@ -259,7 +259,25 @@ export interface CompareRow {
 
 export function CompareTable({ them, us, rows, firstCol = "" }: { them: string; us: string; rows: CompareRow[]; firstCol?: string }) {
   return (
-    <div className="glass overflow-x-auto">
+    <>
+    <div className="grid gap-2.5 md:hidden">
+      {rows.map((r) => (
+        <div key={r.label} className="glass p-4 text-sm">
+          <p className="font-semibold text-[var(--text-hi)]">{r.label}</p>
+          <dl className="mt-2.5 grid gap-2">
+            <div className="rounded-lg bg-[rgba(0,200,230,0.06)] px-3 py-2">
+              <dt className="text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">{us}</dt>
+              <dd className="mt-0.5 font-bold text-[var(--arc-3)]">{r.us}</dd>
+            </div>
+            <div className="px-3">
+              <dt className="text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">{them}</dt>
+              <dd className={`mt-0.5 ${r.themYes ? "font-bold text-[var(--arc-3)]" : "text-[var(--text-lo)]"}`}>{r.them}</dd>
+            </div>
+          </dl>
+        </div>
+      ))}
+    </div>
+    <div className="glass hidden overflow-x-auto md:block">
       <table className="w-full min-w-[520px] border-collapse text-sm">
         <thead>
           <tr className="text-left text-[0.66rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">
@@ -279,6 +297,7 @@ export function CompareTable({ them, us, rows, firstCol = "" }: { them: string; 
         </tbody>
       </table>
     </div>
+    </>
   );
 }
 
@@ -379,7 +398,7 @@ export function Benchmark() {
   return (
     <div className="glass grid gap-4 p-6">
       {rows.map(([lbl, sub, d, color, w]) => (
-        <div key={lbl} className="grid grid-cols-[1fr_64px] items-center gap-x-3.5 gap-y-1.5 md:grid-cols-[220px_1fr_70px]">
+        <div key={lbl} className="grid grid-cols-[1fr_auto] items-center gap-x-3.5 gap-y-1.5 md:grid-cols-[220px_1fr_70px]">
           <div className="col-span-2 text-sm font-semibold md:col-span-1">
             {lbl}
             <small className="block text-xs font-medium text-[var(--text-lo)]">{sub}</small>
@@ -387,7 +406,7 @@ export function Benchmark() {
           <div className="h-3 overflow-hidden rounded-md bg-white/[0.05]">
             <i className="block h-full rounded-md" style={{ width: `${w}%`, background: color }} />
           </div>
-          <div className="text-right font-extrabold tabular-nums">{d}</div>
+          <div className="whitespace-nowrap text-right font-extrabold tabular-nums">{d}</div>
         </div>
       ))}
       <p className="text-xs text-[var(--text-lo)]">
