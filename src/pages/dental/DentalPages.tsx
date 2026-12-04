@@ -234,6 +234,12 @@ export const DentalUseCasesPage = () => (
 
 /* ------------------------------------------------------------------- Pricing */
 
+const dentalPricingRows: [string, string, string, boolean][] = [
+  ["Claim to Cash Conversion", "On your monthly paper volume", "Indexing and categorization, 835 output with your rules, 24/48-hr turnaround, 98.5% SLA, 7-year archive", false],
+  ["ERA Processing", "On your monthly ERA volume", "Normalization across payers, deposit reconciliation, exception queue, posting, archive", false],
+  ["Claims Accelerator", "AI-priced fee per claim you fund", "1 business day funding target, bi-directional true-up, no new debt or covenants", true],
+];
+
 const tiers: [string, string, string[]][] = [
   ["Solo practice", "1 office · hundreds of claims a month", ["Claim to Cash Conversion", "ERA Processing", "Accelerator on the claims you choose"]],
   ["Multi-location group", "2–15 offices · thousands of claims a month", ["Everything in Solo", "One pipeline across offices", "Consolidated reporting"]],
@@ -257,7 +263,18 @@ export const DentalPricingPage = () => (
       lede="No setup surprises and no commitment until a free parallel run proves the output. Acceleration fees apply only to the claims you choose to fund, typically a fraction of the cost of factoring or a line of credit."
     />
     <DSection tone="elev">
-      <div className="glass overflow-x-auto">
+      <div className="grid gap-3 md:hidden">
+        {dentalPricingRows.map(([s, how, inc, us]) => (
+          <div key={s} className={`glass p-4 text-sm ${us ? "bg-[rgba(0,200,230,0.06)]" : ""}`}>
+            <h3 className="font-semibold text-[var(--text-hi)]">{s}</h3>
+            <p className="mt-2 text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">How it's priced</p>
+            <p className="mt-0.5 text-[var(--text-mid)]">{how}</p>
+            <p className="mt-2 text-[0.62rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">What's included</p>
+            <p className="mt-0.5 text-[var(--text-mid)]">{inc}</p>
+          </div>
+        ))}
+      </div>
+      <div className="glass hidden overflow-x-auto md:block">
         <table className="w-full min-w-[560px] border-collapse text-sm">
           <thead>
             <tr className="text-left text-[0.66rem] font-extrabold uppercase tracking-[0.12em] text-[var(--text-lo)]">
@@ -267,13 +284,7 @@ export const DentalPricingPage = () => (
             </tr>
           </thead>
           <tbody className="text-[var(--text-mid)]">
-            {(
-              [
-                ["Claim to Cash Conversion", "On your monthly paper volume", "Indexing and categorization, 835 output with your rules, 24/48-hr turnaround, 98.5% SLA, 7-year archive", false],
-                ["ERA Processing", "On your monthly ERA volume", "Normalization across payers, deposit reconciliation, exception queue, posting, archive", false],
-                ["Claims Accelerator", "AI-priced fee per claim you fund", "1 business day funding target, bi-directional true-up, no new debt or covenants", true],
-              ] as [string, string, string, boolean][]
-            ).map(([s, how, inc, us]) => (
+            {dentalPricingRows.map(([s, how, inc, us]) => (
               <tr key={s} className={`border-t border-white/[0.08] ${us ? "bg-[rgba(0,200,230,0.06)]" : ""}`}>
                 <td className="px-4 py-3 font-semibold text-[var(--text-hi)]">{s}</td>
                 <td className="px-4 py-3">{how}</td>

@@ -222,7 +222,7 @@ const Navbar = () => {
       </div>
 
       {open && (
-        <div className="border-t border-[#D6E2EB] bg-white lg:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[#D6E2EB] bg-white lg:hidden">
           <div className="shell-wide flex flex-col gap-1 py-4">
             <p className="px-1 pt-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#6E7E94]">
               Services

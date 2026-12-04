@@ -26,7 +26,41 @@ const CompareTable = ({
       the table. Pass JSX so a dollar/time delta can be set in arc-text. */
   footer?: React.ReactNode;
 }) => (
-  <div className="mt-12 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] backdrop-blur-xl">
+  <>
+  <div className="mt-12 grid gap-3 md:hidden">
+    {rows.map((row) => (
+      <div key={row.label} className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 text-sm backdrop-blur-xl">
+        <p className="font-semibold text-[var(--text-hi)]">{row.label}</p>
+        <div
+          className="mt-3 rounded-lg px-3 py-2.5"
+          style={{ background: "linear-gradient(135deg, rgba(126,217,87,0.08), rgba(0,200,230,0.06))" }}
+        >
+          <p className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[var(--lime)]">{usHeading}</p>
+          <p className="mt-1 flex items-start gap-2 font-medium text-[var(--text-hi)]">
+            <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--lime)]/20">
+              <Check size={11} className="text-[var(--lime)]" strokeWidth={3} />
+            </span>
+            {row.us}
+          </p>
+        </div>
+        <div className="mt-2 rounded-lg px-3 py-2.5" style={{ background: "rgba(220, 38, 38, 0.04)" }}>
+          <p className="text-[0.62rem] font-semibold uppercase tracking-[0.14em]" style={{ color: "#F87171" }}>{themHeading}</p>
+          <p className="mt-1 flex items-start gap-2 italic text-[var(--text-mid)]">
+            <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-red-500/15">
+              <X size={11} className="text-red-400" strokeWidth={3} />
+            </span>
+            {row.them}
+          </p>
+        </div>
+      </div>
+    ))}
+    {footer && (
+      <div className="rounded-2xl border border-white/[0.08] px-4 py-4 text-sm text-[var(--text-mid)]" style={{ background: "linear-gradient(180deg, transparent, rgba(126,217,87,0.06))" }}>
+        {footer}
+      </div>
+    )}
+  </div>
+  <div className="mt-12 hidden overflow-hidden rounded-2xl md:block border border-white/[0.08] bg-white/[0.02] backdrop-blur-xl">
     <div className="overflow-x-auto">
     <table className="w-full min-w-[640px] border-collapse text-left text-sm">
       <thead>
@@ -108,6 +142,7 @@ const CompareTable = ({
     </table>
     </div>
   </div>
+  </>
 );
 
 export default CompareTable;
